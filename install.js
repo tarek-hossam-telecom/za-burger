@@ -30,7 +30,14 @@
   }
 
   function showButton() {
-    if (wrap && !standalone()) wrap.hidden = false;
+    if (!wrap || standalone()) return;
+    wrap.hidden = false;
+    try { document.body.style.paddingBottom = '84px'; } catch (e) {}
+  }
+
+  function hideButton() {
+    if (wrap) wrap.hidden = true;
+    try { document.body.style.paddingBottom = ''; } catch (e) {}
   }
 
   function build() {
@@ -60,7 +67,7 @@
       if (deferred) {
         var ev = deferred;
         deferred = null;
-        wrap.hidden = true;
+        hideButton();
         try { ev.prompt(); } catch (e) {}
         try {
           if (ev.userChoice && ev.userChoice.then) ev.userChoice.then(function () {}, function () {});
@@ -90,7 +97,7 @@
 
     window.addEventListener('appinstalled', function () {
       deferred = null;
-      if (wrap) wrap.hidden = true;
+      hideButton();
     });
   } catch (e) {}
 
