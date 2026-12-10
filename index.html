@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Za Burger | المنيو الكامل والأسعار</title>
+<meta name="description" content="منيو Za Burger كامل بأسعاره: بيف برجر، ساندوتشات فراخ، راب، بوكسات، إضافات ومشروبات. ش الحدائق تقاطع ش المستقبل، بجوار أوه دونات، كفر الدوار.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="logo_red.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#cc0a20; --red2:#e6142c; --red-dk:#8c0715;
+  --bg:#080808; --card:#111112; --line:rgba(255,255,255,.10);
+  --txt:#f4f4f4; --mut:#9a9a9c;
+  --sq:26px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--txt);font-family:"Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+bdi{unicode-bidi:isolate;direction:ltr}
+
+/* checkered identity band */
+.band{height:var(--sq);background:repeating-linear-gradient(90deg,var(--red) 0 var(--sq),#000 var(--sq) calc(var(--sq)*2))}
+.band.sm{--sq:16px}
+.band.rev{background:repeating-linear-gradient(90deg,#000 0 var(--sq),var(--red) var(--sq) calc(var(--sq)*2))}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;background:rgba(8,8,8,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.top .in{max-width:1080px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:12px}
+.top img{height:40px;width:auto}
+.top .nm{font-weight:900;font-size:15px;letter-spacing:.5px}
+.top .nm span{display:block;font-size:10px;color:var(--mut);font-weight:600;letter-spacing:1.6px}
+.top .call{margin-inline-start:auto;background:var(--red);color:#fff;font-weight:800;font-size:14px;
+  padding:9px 18px;border-radius:999px;display:inline-flex;align-items:center;gap:7px}
+.top .call:active{transform:scale(.97)}
+
+/* hero */
+.hero{position:relative;text-align:center;padding:44px 20px 40px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%,#1a0407 0%,#080808 62%)}
+.hero .lg{width:min(340px,72vw);margin:0 auto;filter:drop-shadow(0 18px 40px rgba(204,10,32,.28))}
+.hero .real{font-weight:900;font-size:clamp(15px,4.4vw,20px);letter-spacing:5px;text-transform:uppercase;
+  color:var(--red2);margin-top:6px}
+.hero .h1{font-size:clamp(21px,6.2vw,30px);font-weight:900;line-height:1.45;margin-top:18px;letter-spacing:-.2px}
+.hero .tag{color:#cfcfcf;font-size:clamp(14px,3.9vw,17px);max-width:520px;margin:14px auto 0;line-height:1.85}
+.hero .tag b{color:#fff}
+.hero .loc svg{color:var(--red2);flex:0 0 auto}
+.hero .loc{margin-top:20px;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);
+  border:1px solid var(--line);border-radius:999px;padding:9px 16px;line-height:1.6}
+.hero .cta{margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{font-weight:800;font-size:15px;padding:14px 26px;border-radius:14px;display:inline-flex;align-items:center;gap:9px}
+.btn.p{background:var(--red);color:#fff;box-shadow:0 10px 26px rgba(204,10,32,.32)}
+.btn.s{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.22)}
+.btn:active{transform:scale(.98)}
+
+/* chips */
+.chips{position:sticky;top:59px;z-index:40;background:rgba(8,8,8,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.chips .in{display:flex;gap:8px;overflow-x:auto;padding:11px 16px;max-width:1080px;margin:0 auto;
+  scrollbar-width:none}
+.chips .in::-webkit-scrollbar{display:none}
+.chips a{flex:0 0 auto;font-size:13.5px;font-weight:700;color:#dcdcdc;padding:7px 15px;border-radius:999px;
+  border:1px solid var(--line);background:#131313;white-space:nowrap}
+.chips a:first-child{background:var(--red);border-color:var(--red);color:#fff}
+
+/* sections */
+main{max-width:1080px;margin:0 auto;padding:34px 16px 0}
+.sec{margin-bottom:38px;scroll-margin-top:118px}
+.sechead{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sechead h2{background:var(--red);color:#fff;font-size:16px;font-weight:900;padding:8px 20px;border-radius:10px;
+  white-space:nowrap;box-shadow:0 6px 18px rgba(204,10,32,.22)}
+.sechead .en{font-size:10.5px;letter-spacing:3px;color:#4e4e50;font-weight:800}
+.sechead::after{content:"";flex:1;height:1px;background:var(--line)}
+.list{list-style:none;display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:15px 17px;position:relative;overflow:hidden}
+.row::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:var(--red);
+  opacity:0;transition:opacity .2s}
+.row:hover::before{opacity:1}
+.row .info{flex:1;min-width:0}
+.row h3{font-size:16.5px;font-weight:800;letter-spacing:.2px}
+.row .d{color:var(--mut);font-size:12.5px;margin-top:3px;line-height:1.7}
+.pr{display:flex;gap:7px;flex:0 0 auto}
+.p{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px;
+  background:#1b1b1d;border:1px solid var(--line);border-radius:11px;padding:5px 8px}
+.p b{font-size:16px;font-weight:900;color:#fff;line-height:1.15}
+.p i{font-size:9.5px;font-style:normal;color:var(--mut);font-weight:700;letter-spacing:.5px}
+.p.dbl{background:var(--red);border-color:var(--red)}
+.p.dbl b{color:#fff} .p.dbl i{color:rgba(255,255,255,.8)}
+.list.compact{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.list.compact .row{padding:12px 14px}
+.list.compact h3{font-size:14.5px;font-weight:700}
+.list.compact .p{min-width:48px;padding:4px 7px}
+.list.compact .p b{font-size:14px}
+
+/* offers */
+.offers{background:#0d0d0e;border-block:1px solid var(--line);padding:34px 16px 8px;margin-top:8px}
+.offers .wrap{max-width:1080px;margin:0 auto}
+.ogrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.offer{background:linear-gradient(160deg,var(--red) 0%,var(--red-dk) 100%);border-radius:18px;padding:18px;
+  box-shadow:0 14px 34px rgba(140,7,21,.25)}
+.otop{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.offer h3{font-size:16px;font-weight:900}
+.op{font-size:24px;font-weight:900;white-space:nowrap}
+.op i{font-size:11px;font-style:normal;font-weight:700;margin-inline-start:3px;opacity:.85}
+.offer p{font-size:12.5px;margin-top:8px;color:rgba(255,255,255,.92);line-height:1.75}
+.offer p.onote{font-size:11.5px;margin-top:6px;color:rgba(255,255,255,.72)}
+
+/* delivery */
+.delivery{max-width:1080px;margin:0 auto;padding:34px 16px}
+.dbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;text-align:center}
+.dbox h2{font-size:17px;font-weight:900;margin-bottom:4px}
+.dbox .sub{color:var(--mut);font-size:12.5px;margin-bottom:18px}
+.nums{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.num{background:#171719;border:1px solid var(--line);border-radius:14px;padding:13px;display:block}
+.num small{display:block;font-size:10.5px;color:var(--mut);font-weight:700;letter-spacing:.6px;margin-bottom:3px}
+.num b{font-size:17px;font-weight:900;letter-spacing:1px;direction:ltr;display:block}
+.num.wa b{color:#25d366}
+.addr{margin-top:18px;font-size:13px;color:#cfcfcf;line-height:1.9}
+.addr b{color:#fff}
+
+footer{border-top:1px solid var(--line);padding:26px 16px 34px;text-align:center}
+footer .fl{height:70px;margin:0 auto 16px;opacity:.55}
+footer p{font-size:11.5px;color:#6d6d70;line-height:1.9}
+footer a.fb{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:12.5px;font-weight:700;
+  color:#cfcfcf;border:1px solid var(--line);padding:8px 16px;border-radius:999px}
+
+@media(min-width:720px){
+  .hero{padding:64px 20px 54px}
+  .hero .lg{width:min(400px,50vw)}
+  .row h3{font-size:17.5px}
+  main{padding:44px 24px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .row{transition:border-color .2s,transform .2s}
+  .row:hover{border-color:rgba(204,10,32,.45);transform:translateY(-1px)}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <img src="logo_white.png" alt="Za Burger">
+    <div class="nm">ZA BURGER<span>THE REAL BURGER</span></div>
+    <a class="call" href="tel:01029009524">اتصل</a>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="lg" src="logo_white.png" alt="Za Burger logo">
+  <div class="real">the real burger</div>
+  <h1 class="h1">المنيو كامل، والسعر جنب كل صنف</h1>
+  <p class="tag">من غير صور مقلوبة على فيسبوك ولا أسعار ناقصة. <b>59 صنف</b> بأسعارهم، من منيو المطعم نفسه.</p>
+  <div class="loc"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>ش الحدائق، تقاطع ش المستقبل، بجوار أوه دونات، كفر الدوار</span></div>
+  <div class="cta">
+    <a class="btn p" href="#beef">شوف المنيو</a>
+    <a class="btn s" href="tel:01029009524">اطلب دليفري</a>
+  </div>
+</section>
+
+<div class="band"></div>
+
+<nav class="chips"><div class="in"><a href="#beef">بيف برجر</a><a href="#chicken">ساندوتشات فراخ</a><a href="#wrap">منيو الراب</a><a href="#single">ساندوتش برجر</a><a href="#kids">أطفال</a><a href="#sides">الإضافات</a><a href="#extras">إضافات البرجر</a><a href="#drinks">مشروبات</a></div></nav>
+
+<main>
+<section id="beef" class="sec">
+  <div class="sechead"><h2>بيف برجر</h2><span class="en">BEEF BURGER</span></div>
+  <ul class="list"><li class="row"><div class="info"><h3>برجر بالبيتة</h3><p class="d">قطعة لحم بقري، أمريكان تشيز، بصل، طماطم، خيار، خس، صوص ألف جزيرة</p></div><div class="pr"><span class="p"><b>135</b><i>سنقل</i></span><span class="p dbl"><b>195</b><i>دبل</i></span></div></li><li class="row"><div class="info"><h3>برجر تشامبس</h3><p class="d">قطعة لحم بقري، أمريكان تشيز، بصل، خيار، خس، هالبينو، ساموراي، صوص تشيلي</p></div><div class="pr"><span class="p"><b>145</b><i>سنقل</i></span><span class="p dbl"><b>205</b><i>دبل</i></span></div></li><li class="row"><div class="info"><h3>برجر مدخن</h3><p class="d">قطعة لحم بقري، بيكون، حلقات بصل مقلية، شيدر صوص، خيار، خس، صوص باربيكيو</p></div><div class="pr"><span class="p"><b>160</b><i>سنقل</i></span><span class="p dbl"><b>220</b><i>دبل</i></span></div></li><li class="row"><div class="info"><h3>برجر مشروم</h3><p class="d">قطعة لحم بقري، مشروم، وايت تشيز، بصل مكرمل، خيار، صوص رانش</p></div><div class="pr"><span class="p"><b>170</b><i>سنقل</i></span><span class="p dbl"><b>230</b><i>دبل</i></span></div></li><li class="row"><div class="info"><h3>برجر أوره</h3><p class="d">قطعة لحم بقري، بيكون، موتزريلا ستيكس، وايت تشيز، خيار، خس، صوص بوستن</p></div><div class="pr"><span class="p"><b>180</b><i>سنقل</i></span><span class="p dbl"><b>240</b><i>دبل</i></span></div></li><li class="row"><div class="info"><h3>برجرزا</h3><p class="d">قطعة لحم بقري، قطعة لحم ستيبك، وايت تشيز، أمريكان تشيز، خيار، خس، صوص بوستن</p></div><div class="pr"><span class="p"><b>180</b><i>سنقل</i></span><span class="p dbl"><b>240</b><i>دبل</i></span></div></li></ul>
+</section><section id="chicken" class="sec">
+  <div class="sechead"><h2>ساندوتشات فراخ</h2><span class="en">CHICKEN</span></div>
+  <ul class="list"><li class="row"><div class="info"><h3>فراخ كلاسيك</h3><p class="d">صدور فراخ، خيار، خس، أمريكان تشيز، صوص ألف جزيرة</p></div><div class="pr"><span class="p"><b>135</b><i>سنقل</i></span><span class="p dbl"><b>195</b><i>دبل</i></span></div></li><li class="row"><div class="info"><h3>فراخ باربيكو</h3><p class="d">صدور فراخ، خيار، خس، حلقات بصل، صوص شيدر، صوص باربيكيو</p></div><div class="pr"><span class="p"><b>140</b><i>سنقل</i></span><span class="p dbl"><b>200</b><i>دبل</i></span></div></li><li class="row"><div class="info"><h3>فراخ تشا تشا</h3><p class="d">صدور فراخ، خيار، خس، أمريكان تشيز، هالبينو، صوص ساموراي، صوص تشيلي</p></div><div class="pr"><span class="p"><b>145</b><i>سنقل</i></span><span class="p dbl"><b>205</b><i>دبل</i></span></div></li><li class="row"><div class="info"><h3>فراخ بوستن</h3><p class="d">صدور فراخ، خيار، خس، صوص بوستن، أمريكان تشيز، رومي</p></div><div class="pr"><span class="p"><b>150</b><i>سنقل</i></span><span class="p dbl"><b>210</b><i>دبل</i></span></div></li><li class="row"><div class="info"><h3>فراخ تكساس</h3><p class="d">صدور فراخ، خيار، خس، صوص تكساس، موتزريلا ستيك، أمريكان تشيز</p></div><div class="pr"><span class="p"><b>155</b><i>سنقل</i></span><span class="p dbl"><b>215</b><i>دبل</i></span></div></li><li class="row"><div class="info"><h3>فراخ بابس</h3><p class="d">صدور فراخ، خيار، خس، وايت تشيز، مشروم، بصل مكرمل</p></div><div class="pr"><span class="p"><b>165</b><i>سنقل</i></span><span class="p dbl"><b>225</b><i>دبل</i></span></div></li></ul>
+</section><section id="wrap" class="sec">
+  <div class="sechead"><h2>منيو الراب</h2><span class="en">WRAPS</span></div>
+  <ul class="list"><li class="row"><div class="info"><h3>كلاسيك</h3><p class="d">قطع سيربس، أمريكان تشيز، خيار، خس، صوص ألف جزيرة</p></div><div class="pr"><span class="p"><b>105</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>بوستن</h3><p class="d">قطع سيربس، رومي مدخن، أمريكان تشيز، خيار، خس، صوص بوستن</p></div><div class="pr"><span class="p"><b>120</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>بابس</h3><p class="d">قطع سيربس، رومي مدخن، وايت تشيز، خيار، بصل، صوص رانش</p></div><div class="pr"><span class="p"><b>125</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>كفتة</h3><p class="d">كفتة، سلطة، طحينة</p></div><div class="pr"><span class="p"><b>115</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>سجق</h3><p class="d">سجق، بصل، هالبينو، طماطم، رانش</p></div><div class="pr"><span class="p"><b>115</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>فاهيتا فراخ</h3><p class="d">فاهيتا فراخ، خيار، أمريكان تشيز، مايونيز</p></div><div class="pr"><span class="p"><b>120</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>فاهيتا لحم</h3><p class="d">فاهيتا لحم، خيار، أمريكان تشيز، مايونيز</p></div><div class="pr"><span class="p"><b>135</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>تكساس</h3><p class="d">مقطعة برجر، أمريكان تشيز، بيكون، خيار، بصل، خس، صوص تكساس</p></div><div class="pr"><span class="p"><b>140</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>مشروم فراخ</h3><p class="d">فراخ، مشروم، أمريكان تشيز، بصل مكرمل، صوص رانش</p></div><div class="pr"><span class="p"><b>140</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>مشروم لحم</h3><p class="d">لحم، مشروم، أمريكان تشيز، خيار، بصل مكرمل، صوص رانش</p></div><div class="pr"><span class="p"><b>150</b><i>جنيه</i></span></div></li></ul>
+</section><section id="single" class="sec">
+  <div class="sechead"><h2>ساندوتش برجر</h2><span class="en">SANDWICHES</span></div>
+  <ul class="list"><li class="row"><div class="info"><h3>ساندوتش كلاسيك</h3><p class="d">قطعة لحم بقري، أمريكان تشيز، بصل، طماطم، خيار، خس، صوص ألف جزيرة</p></div><div class="pr"><span class="p"><b>125</b><i>سنقل</i></span><span class="p dbl"><b>175</b><i>دبل</i></span></div></li><li class="row"><div class="info"><h3>ساندوتش تكساس</h3><p class="d">قطعة لحم بقري، بيكون، أمريكان تشيز، بصل، خيار، خس، صوص تكساس</p></div><div class="pr"><span class="p"><b>140</b><i>سنقل</i></span><span class="p dbl"><b>190</b><i>دبل</i></span></div></li><li class="row"><div class="info"><h3>ساندوتش مشروم</h3><p class="d">قطعة لحم بقري، مشروم، وايت تشيز، بصل مكرمل، خيار، صوص رانش</p></div><div class="pr"><span class="p"><b>150</b><i>سنقل</i></span><span class="p dbl"><b>200</b><i>دبل</i></span></div></li></ul>
+</section><section id="kids" class="sec">
+  <div class="sechead"><h2>أطفال</h2><span class="en">KIDS</span></div>
+  <ul class="list"><li class="row"><div class="info"><h3>وجبة ناجتس الأطفال</h3><p class="d">4 قطع ناجتس، فرايز، عصير، لعبة</p></div><div class="pr"><span class="p"><b>80</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>وجبة فراخ الأطفال</h3><p class="d">ساندوتش تشيكن برجر، فرايز، عصير، لعبة</p></div><div class="pr"><span class="p"><b>90</b><i>سنقل</i></span><span class="p dbl"><b>120</b><i>دبل</i></span></div></li><li class="row"><div class="info"><h3>وجبة البيف الأطفال</h3><p class="d">ساندوتش بيف برجر، فرايز، عصير، لعبة</p></div><div class="pr"><span class="p"><b>105</b><i>سنقل</i></span><span class="p dbl"><b>150</b><i>دبل</i></span></div></li><li class="row"><div class="info"><h3>ساندوتش فراخ الأطفال</h3><p class="d">قطعة دجاج، أمريكان تشيز، خس، صوص ران</p></div><div class="pr"><span class="p"><b>65</b><i>سنقل</i></span><span class="p dbl"><b>95</b><i>دبل</i></span></div></li><li class="row"><div class="info"><h3>ساندوتش بيف الأطفال</h3><p class="d">قطعة لحم بقري، أمريكان تشيز، خس، صوص ألف جزيرة</p></div><div class="pr"><span class="p"><b>75</b><i>سنقل</i></span><span class="p dbl"><b>120</b><i>دبل</i></span></div></li></ul>
+</section><section id="sides" class="sec">
+  <div class="sechead"><h2>الإضافات</h2><span class="en">SIDES</span></div>
+  <ul class="list"><li class="row"><div class="info"><h3>بطاطس مقلية</h3><p class="d">بطاطس كيرلي</p></div><div class="pr"><span class="p"><b>40</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>بطاطس بالبيتة</h3><p class="d">بطاطس مقلية، صوص شيدر</p></div><div class="pr"><span class="p"><b>75</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>بطاطس بالبيتة الحارة</h3><p class="d">بطاطس مقلية، صوص شيدر، قطع هالبينو، صوص تشيلي، ساموراي</p></div><div class="pr"><span class="p"><b>85</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>بطاطس فراخ</h3><p class="d">بطاطس مقلية، قطع دجاج سيربس، رومي مدخن، شيدر صوص، صوص رانش</p></div><div class="pr"><span class="p"><b>105</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>بطاطس ستيباك</h3><p class="d">بطاطس مقلية، قطع لحم ستيبك، بصل مشوي، شيدر صوص، صوص بوستن</p></div><div class="pr"><span class="p"><b>115</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>حلقات البصل</h3><p class="d">6 حلقات بصل مقلية، صوص من اختيارك</p></div><div class="pr"><span class="p"><b>50</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>موتزريلا ستيكس</h3><p class="d">4 قطع موتزريلا ستيكس، صوص من اختيارك</p></div><div class="pr"><span class="p"><b>55</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>ناجتس</h3><p class="d">6 قطع ناجتس، صوص من اختيارك</p></div><div class="pr"><span class="p"><b>60</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>فراخ تندر</h3><p class="d">3 قطع دجاج سيربس، صوص من اختيارك</p></div><div class="pr"><span class="p"><b>85</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>كوكيز</h3><p class="d">بطاطس كيرلي، مشروب سوفت درينك</p></div><div class="pr"><span class="p"><b>50</b><i>جنيه</i></span></div></li></ul>
+</section><section id="extras" class="sec">
+  <div class="sechead"><h2>إضافات البرجر</h2><span class="en">TOPPINGS</span></div>
+  <ul class="list compact"><li class="row"><div class="info"><h3>جبنة أمريكان</h3></div><div class="pr"><span class="p"><b>10</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>صوص شيدر</h3></div><div class="pr"><span class="p"><b>25</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>صوص جبن أبيض</h3></div><div class="pr"><span class="p"><b>25</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>خيار مخلل</h3></div><div class="pr"><span class="p"><b>10</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>هالبينو</h3></div><div class="pr"><span class="p"><b>10</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>صوص</h3></div><div class="pr"><span class="p"><b>15</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>مشروم وبصل</h3></div><div class="pr"><span class="p"><b>25</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>بيكون</h3></div><div class="pr"><span class="p"><b>25</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>سموكد تركي</h3></div><div class="pr"><span class="p"><b>20</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>ستيباك لحم</h3></div><div class="pr"><span class="p"><b>25</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>قطعة برجر بيف</h3></div><div class="pr"><span class="p"><b>60</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>قطعة برجر ساندوتش</h3></div><div class="pr"><span class="p"><b>50</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>قطعة ساندوتش برجر دجاج</h3></div><div class="pr"><span class="p"><b>60</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>قطعة برجر دجاج للأطفال</h3></div><div class="pr"><span class="p"><b>30</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>قطعة بيف للأطفال</h3></div><div class="pr"><span class="p"><b>45</b><i>جنيه</i></span></div></li></ul>
+</section><section id="drinks" class="sec">
+  <div class="sechead"><h2>مشروبات</h2><span class="en">DRINKS</span></div>
+  <ul class="list compact"><li class="row"><div class="info"><h3>مياه معدنية</h3></div><div class="pr"><span class="p"><b>10</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>مشروب غازي</h3></div><div class="pr"><span class="p"><b>20</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>لتر مشروب غازي</h3></div><div class="pr"><span class="p"><b>30</b><i>جنيه</i></span></div></li><li class="row"><div class="info"><h3>عصير أطفال</h3></div><div class="pr"><span class="p"><b>15</b><i>جنيه</i></span></div></li></ul>
+</section>
+</main>
+
+<section class="offers">
+  <div class="wrap">
+    <div class="sechead"><h2>بوكسات وعروض</h2><span class="en">BOXES &amp; DEALS</span></div>
+    <div class="ogrid"><article class="offer"><div class="otop"><h3>بوكس ٢ ساندوتش</h3><span class="op">235<i>جنيه</i></span></div><p>٢ ساندوتش راب مختلفين من اختيارك، فرايز، ١ صوص</p></article><article class="offer"><div class="otop"><h3>عرض الدبل</h3><span class="op">280<i>جنيه</i></span></div><p>٢ ساندوتش من اختيارك، فرايز، لتر سوفت درينك</p><p class="onote">الاختيار من: برجر جبنة، برجر تشامبس، دجاج كلاسيك، دجاج تشامبس</p></article><article class="offer"><div class="otop"><h3>بوكس ٤ ساندوتش</h3><span class="op">435<i>جنيه</i></span></div><p>٤ ساندوتش راب مختلفين من اختيارك، فرايز، ٢ صوص</p></article><article class="offer"><div class="otop"><h3>عرض العيلة</h3><span class="op">500<i>جنيه</i></span></div><p>٤ ساندوتش من اختيارك، ٢ فرايز، لتر سوفت درينك</p><p class="onote">نفس اختيارات عرض الدبل</p></article></div>
+  </div>
+</section>
+
+<section class="delivery">
+  <div class="dbox">
+    <h2>أرقام الدليفري</h2>
+    <p class="sub">اتصل أو ابعت واتساب، والأوردر يوصلك</p>
+    <div class="nums">
+      <a class="num wa" href="https://wa.me/201029009524"><small>واتساب / موبايل</small><b>010 2900 9524</b></a>
+      <a class="num" href="tel:01500152625"><small>موبايل</small><b>015 0015 2625</b></a>
+      <a class="num" href="tel:0452136669"><small>أرضي</small><b>045 213 6669</b></a>
+    </div>
+    <p class="addr"><b>العنوان:</b> ش الحدائق، تقاطع ش المستقبل، بجوار أوه دونات، كفر الدوار</p>
+  </div>
+</section>
+
+<div class="band sm rev"></div>
+
+<footer>
+  <img class="fl" src="logo_white.png" alt="Za Burger">
+  <p>الأسعار والمنيو من صور منيو المطعم الرسمية.<br>لو في صنف ناقص أو سعر اتغيّر، كلّمنا على <bdi>010 2900 9524</bdi>.</p>
+  <a class="fb" href="https://www.facebook.com/share/19gnKU6jad/" target="_blank" rel="noopener">صفحة Za Burger على فيسبوك</a>
+</footer>
+
+</body>
+</html>
