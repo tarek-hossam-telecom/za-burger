@@ -77,7 +77,7 @@
 
   /* ------------------------------------------------------------- chrome UI */
   function bottomOffset() {
-    var off = 0, els = doc.querySelectorAll("footer, .installbar, .foot, .credit-bar");
+    var off = 0, els = doc.querySelectorAll("footer, .foot, .credit-bar");
     for (var i = 0; i < els.length; i++) {
       var cs = window.getComputedStyle(els[i]);
       if (cs.position === "fixed" && parseInt(cs.bottom, 10) === 0) {
