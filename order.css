@@ -206,3 +206,11 @@ html.oo-lock .oo-toast { bottom: auto; top: calc(10px + env(safe-area-inset-top,
 
 /* keep the fixed footer / install bar from covering the last row */
 main, #menuBody, .menu__body { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
+
+/* ---------------------------------------------------- optional dish photo */
+[data-order].oo-item > .oo-thumb {
+  flex: 0 0 52px; width: 52px; height: 52px; border-radius: 11px; overflow: hidden;
+  background: rgba(127, 127, 127, .12); display: flex; align-items: center; justify-content: center;
+}
+[data-order].oo-item > .oo-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+[data-order].oo-item > .oo-thumb.oo-thumb--none { background: transparent; }

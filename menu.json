@@ -1,0 +1,695 @@
+{
+ "site": "za-burger",
+ "currency": "جنيه",
+ "sections": [
+  {
+   "id": "beef",
+   "title": "بيف برجر",
+   "en": "BEEF BURGER",
+   "compact": false,
+   "items": [
+    {
+     "id": "beef-1",
+     "name": "برجر بالبيتة",
+     "image": "",
+     "desc": "قطعة لحم بقري، أمريكان تشيز، بصل، طماطم، خيار، خس، صوص ألف جزيرة",
+     "sizes": [
+      {
+       "label": "سنقل",
+       "price": 135
+      },
+      {
+       "label": "دبل",
+       "price": 195
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "beef-2",
+     "name": "برجر تشامبس",
+     "image": "",
+     "desc": "قطعة لحم بقري، أمريكان تشيز، بصل، خيار، خس، هالبينو، ساموراي، صوص تشيلي",
+     "sizes": [
+      {
+       "label": "سنقل",
+       "price": 145
+      },
+      {
+       "label": "دبل",
+       "price": 205
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "beef-3",
+     "name": "برجر مدخن",
+     "image": "",
+     "desc": "قطعة لحم بقري، بيكون، حلقات بصل مقلية، شيدر صوص، خيار، خس، صوص باربيكيو",
+     "sizes": [
+      {
+       "label": "سنقل",
+       "price": 160
+      },
+      {
+       "label": "دبل",
+       "price": 220
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "beef-4",
+     "name": "برجر مشروم",
+     "image": "",
+     "desc": "قطعة لحم بقري، مشروم، وايت تشيز، بصل مكرمل، خيار، صوص رانش",
+     "sizes": [
+      {
+       "label": "سنقل",
+       "price": 170
+      },
+      {
+       "label": "دبل",
+       "price": 230
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "beef-5",
+     "name": "برجر أوره",
+     "image": "",
+     "desc": "قطعة لحم بقري، بيكون، موتزريلا ستيكس، وايت تشيز، خيار، خس، صوص بوستن",
+     "sizes": [
+      {
+       "label": "سنقل",
+       "price": 180
+      },
+      {
+       "label": "دبل",
+       "price": 240
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "beef-6",
+     "name": "برجرزا",
+     "image": "",
+     "desc": "قطعة لحم بقري، قطعة لحم ستيبك، وايت تشيز، أمريكان تشيز، خيار، خس، صوص بوستن",
+     "sizes": [
+      {
+       "label": "سنقل",
+       "price": 180
+      },
+      {
+       "label": "دبل",
+       "price": 240
+      }
+     ],
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "chicken",
+   "title": "ساندوتشات فراخ",
+   "en": "CHICKEN",
+   "compact": false,
+   "items": [
+    {
+     "id": "chicken-7",
+     "name": "فراخ كلاسيك",
+     "image": "",
+     "desc": "صدور فراخ، خيار، خس، أمريكان تشيز، صوص ألف جزيرة",
+     "sizes": [
+      {
+       "label": "سنقل",
+       "price": 135
+      },
+      {
+       "label": "دبل",
+       "price": 195
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "chicken-8",
+     "name": "فراخ باربيكو",
+     "image": "",
+     "desc": "صدور فراخ، خيار، خس، حلقات بصل، صوص شيدر، صوص باربيكيو",
+     "sizes": [
+      {
+       "label": "سنقل",
+       "price": 140
+      },
+      {
+       "label": "دبل",
+       "price": 200
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "chicken-9",
+     "name": "فراخ تشا تشا",
+     "image": "",
+     "desc": "صدور فراخ، خيار، خس، أمريكان تشيز، هالبينو، صوص ساموراي، صوص تشيلي",
+     "sizes": [
+      {
+       "label": "سنقل",
+       "price": 145
+      },
+      {
+       "label": "دبل",
+       "price": 205
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "chicken-10",
+     "name": "فراخ بوستن",
+     "image": "",
+     "desc": "صدور فراخ، خيار، خس، صوص بوستن، أمريكان تشيز، رومي",
+     "sizes": [
+      {
+       "label": "سنقل",
+       "price": 150
+      },
+      {
+       "label": "دبل",
+       "price": 210
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "chicken-11",
+     "name": "فراخ تكساس",
+     "image": "",
+     "desc": "صدور فراخ، خيار، خس، صوص تكساس، موتزريلا ستيك، أمريكان تشيز",
+     "sizes": [
+      {
+       "label": "سنقل",
+       "price": 155
+      },
+      {
+       "label": "دبل",
+       "price": 215
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "chicken-12",
+     "name": "فراخ بابس",
+     "image": "",
+     "desc": "صدور فراخ، خيار، خس، وايت تشيز، مشروم، بصل مكرمل",
+     "sizes": [
+      {
+       "label": "سنقل",
+       "price": 165
+      },
+      {
+       "label": "دبل",
+       "price": 225
+      }
+     ],
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "wrap",
+   "title": "منيو الراب",
+   "en": "WRAPS",
+   "compact": false,
+   "items": [
+    {
+     "id": "wrap-13",
+     "name": "كلاسيك",
+     "image": "",
+     "desc": "قطع سيربس، أمريكان تشيز، خيار، خس، صوص ألف جزيرة",
+     "price": 105,
+     "soldOut": false
+    },
+    {
+     "id": "wrap-14",
+     "name": "بوستن",
+     "image": "",
+     "desc": "قطع سيربس، رومي مدخن، أمريكان تشيز، خيار، خس، صوص بوستن",
+     "price": 120,
+     "soldOut": false
+    },
+    {
+     "id": "wrap-15",
+     "name": "بابس",
+     "image": "",
+     "desc": "قطع سيربس، رومي مدخن، وايت تشيز، خيار، بصل، صوص رانش",
+     "price": 125,
+     "soldOut": false
+    },
+    {
+     "id": "wrap-16",
+     "name": "كفتة",
+     "image": "",
+     "desc": "كفتة، سلطة، طحينة",
+     "price": 115,
+     "soldOut": false
+    },
+    {
+     "id": "wrap-17",
+     "name": "سجق",
+     "image": "",
+     "desc": "سجق، بصل، هالبينو، طماطم، رانش",
+     "price": 115,
+     "soldOut": false
+    },
+    {
+     "id": "wrap-18",
+     "name": "فاهيتا فراخ",
+     "image": "",
+     "desc": "فاهيتا فراخ، خيار، أمريكان تشيز، مايونيز",
+     "price": 120,
+     "soldOut": false
+    },
+    {
+     "id": "wrap-19",
+     "name": "فاهيتا لحم",
+     "image": "",
+     "desc": "فاهيتا لحم، خيار، أمريكان تشيز، مايونيز",
+     "price": 135,
+     "soldOut": false
+    },
+    {
+     "id": "wrap-20",
+     "name": "تكساس",
+     "image": "",
+     "desc": "مقطعة برجر، أمريكان تشيز، بيكون، خيار، بصل، خس، صوص تكساس",
+     "price": 140,
+     "soldOut": false
+    },
+    {
+     "id": "wrap-21",
+     "name": "مشروم فراخ",
+     "image": "",
+     "desc": "فراخ، مشروم، أمريكان تشيز، بصل مكرمل، صوص رانش",
+     "price": 140,
+     "soldOut": false
+    },
+    {
+     "id": "wrap-22",
+     "name": "مشروم لحم",
+     "image": "",
+     "desc": "لحم، مشروم، أمريكان تشيز، خيار، بصل مكرمل، صوص رانش",
+     "price": 150,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "single",
+   "title": "ساندوتش برجر",
+   "en": "SANDWICHES",
+   "compact": false,
+   "items": [
+    {
+     "id": "single-23",
+     "name": "ساندوتش كلاسيك",
+     "image": "",
+     "desc": "قطعة لحم بقري، أمريكان تشيز، بصل، طماطم، خيار، خس، صوص ألف جزيرة",
+     "sizes": [
+      {
+       "label": "سنقل",
+       "price": 125
+      },
+      {
+       "label": "دبل",
+       "price": 175
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "single-24",
+     "name": "ساندوتش تكساس",
+     "image": "",
+     "desc": "قطعة لحم بقري، بيكون، أمريكان تشيز، بصل، خيار، خس، صوص تكساس",
+     "sizes": [
+      {
+       "label": "سنقل",
+       "price": 140
+      },
+      {
+       "label": "دبل",
+       "price": 190
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "single-25",
+     "name": "ساندوتش مشروم",
+     "image": "",
+     "desc": "قطعة لحم بقري، مشروم، وايت تشيز، بصل مكرمل، خيار، صوص رانش",
+     "sizes": [
+      {
+       "label": "سنقل",
+       "price": 150
+      },
+      {
+       "label": "دبل",
+       "price": 200
+      }
+     ],
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "kids",
+   "title": "أطفال",
+   "en": "KIDS",
+   "compact": false,
+   "items": [
+    {
+     "id": "kids-26",
+     "name": "وجبة ناجتس الأطفال",
+     "image": "",
+     "desc": "4 قطع ناجتس، فرايز، عصير، لعبة",
+     "price": 80,
+     "soldOut": false
+    },
+    {
+     "id": "kids-27",
+     "name": "وجبة فراخ الأطفال",
+     "image": "",
+     "desc": "ساندوتش تشيكن برجر، فرايز، عصير، لعبة",
+     "sizes": [
+      {
+       "label": "سنقل",
+       "price": 90
+      },
+      {
+       "label": "دبل",
+       "price": 120
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "kids-28",
+     "name": "وجبة البيف الأطفال",
+     "image": "",
+     "desc": "ساندوتش بيف برجر، فرايز، عصير، لعبة",
+     "sizes": [
+      {
+       "label": "سنقل",
+       "price": 105
+      },
+      {
+       "label": "دبل",
+       "price": 150
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "kids-29",
+     "name": "ساندوتش فراخ الأطفال",
+     "image": "",
+     "desc": "قطعة دجاج، أمريكان تشيز، خس، صوص ران",
+     "sizes": [
+      {
+       "label": "سنقل",
+       "price": 65
+      },
+      {
+       "label": "دبل",
+       "price": 95
+      }
+     ],
+     "soldOut": false
+    },
+    {
+     "id": "kids-30",
+     "name": "ساندوتش بيف الأطفال",
+     "image": "",
+     "desc": "قطعة لحم بقري، أمريكان تشيز، خس، صوص ألف جزيرة",
+     "sizes": [
+      {
+       "label": "سنقل",
+       "price": 75
+      },
+      {
+       "label": "دبل",
+       "price": 120
+      }
+     ],
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "sides",
+   "title": "الإضافات",
+   "en": "SIDES",
+   "compact": false,
+   "items": [
+    {
+     "id": "sides-31",
+     "name": "بطاطس مقلية",
+     "image": "",
+     "desc": "بطاطس كيرلي",
+     "price": 40,
+     "soldOut": false
+    },
+    {
+     "id": "sides-32",
+     "name": "بطاطس بالبيتة",
+     "image": "",
+     "desc": "بطاطس مقلية، صوص شيدر",
+     "price": 75,
+     "soldOut": false
+    },
+    {
+     "id": "sides-33",
+     "name": "بطاطس بالبيتة الحارة",
+     "image": "",
+     "desc": "بطاطس مقلية، صوص شيدر، قطع هالبينو، صوص تشيلي، ساموراي",
+     "price": 85,
+     "soldOut": false
+    },
+    {
+     "id": "sides-34",
+     "name": "بطاطس فراخ",
+     "image": "",
+     "desc": "بطاطس مقلية، قطع دجاج سيربس، رومي مدخن، شيدر صوص، صوص رانش",
+     "price": 105,
+     "soldOut": false
+    },
+    {
+     "id": "sides-35",
+     "name": "بطاطس ستيباك",
+     "image": "",
+     "desc": "بطاطس مقلية، قطع لحم ستيبك، بصل مشوي، شيدر صوص، صوص بوستن",
+     "price": 115,
+     "soldOut": false
+    },
+    {
+     "id": "sides-36",
+     "name": "حلقات البصل",
+     "image": "",
+     "desc": "6 حلقات بصل مقلية، صوص من اختيارك",
+     "price": 50,
+     "soldOut": false
+    },
+    {
+     "id": "sides-37",
+     "name": "موتزريلا ستيكس",
+     "image": "",
+     "desc": "4 قطع موتزريلا ستيكس، صوص من اختيارك",
+     "price": 55,
+     "soldOut": false
+    },
+    {
+     "id": "sides-38",
+     "name": "ناجتس",
+     "image": "",
+     "desc": "6 قطع ناجتس، صوص من اختيارك",
+     "price": 60,
+     "soldOut": false
+    },
+    {
+     "id": "sides-39",
+     "name": "فراخ تندر",
+     "image": "",
+     "desc": "3 قطع دجاج سيربس، صوص من اختيارك",
+     "price": 85,
+     "soldOut": false
+    },
+    {
+     "id": "sides-40",
+     "name": "كوكيز",
+     "image": "",
+     "desc": "بطاطس كيرلي، مشروب سوفت درينك",
+     "price": 50,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "extras",
+   "title": "إضافات البرجر",
+   "en": "TOPPINGS",
+   "compact": true,
+   "items": [
+    {
+     "id": "extras-41",
+     "name": "جبنة أمريكان",
+     "image": "",
+     "price": 10,
+     "soldOut": false
+    },
+    {
+     "id": "extras-42",
+     "name": "صوص شيدر",
+     "image": "",
+     "price": 25,
+     "soldOut": false
+    },
+    {
+     "id": "extras-43",
+     "name": "صوص جبن أبيض",
+     "image": "",
+     "price": 25,
+     "soldOut": false
+    },
+    {
+     "id": "extras-44",
+     "name": "خيار مخلل",
+     "image": "",
+     "price": 10,
+     "soldOut": false
+    },
+    {
+     "id": "extras-45",
+     "name": "هالبينو",
+     "image": "",
+     "price": 10,
+     "soldOut": false
+    },
+    {
+     "id": "extras-46",
+     "name": "صوص",
+     "image": "",
+     "price": 15,
+     "soldOut": false
+    },
+    {
+     "id": "extras-47",
+     "name": "مشروم وبصل",
+     "image": "",
+     "price": 25,
+     "soldOut": false
+    },
+    {
+     "id": "extras-48",
+     "name": "بيكون",
+     "image": "",
+     "price": 25,
+     "soldOut": false
+    },
+    {
+     "id": "extras-49",
+     "name": "سموكد تركي",
+     "image": "",
+     "price": 20,
+     "soldOut": false
+    },
+    {
+     "id": "extras-50",
+     "name": "ستيباك لحم",
+     "image": "",
+     "price": 25,
+     "soldOut": false
+    },
+    {
+     "id": "extras-51",
+     "name": "قطعة برجر بيف",
+     "image": "",
+     "price": 60,
+     "soldOut": false
+    },
+    {
+     "id": "extras-52",
+     "name": "قطعة برجر ساندوتش",
+     "image": "",
+     "price": 50,
+     "soldOut": false
+    },
+    {
+     "id": "extras-53",
+     "name": "قطعة ساندوتش برجر دجاج",
+     "image": "",
+     "price": 60,
+     "soldOut": false
+    },
+    {
+     "id": "extras-54",
+     "name": "قطعة برجر دجاج للأطفال",
+     "image": "",
+     "price": 30,
+     "soldOut": false
+    },
+    {
+     "id": "extras-55",
+     "name": "قطعة بيف للأطفال",
+     "image": "",
+     "price": 45,
+     "soldOut": false
+    }
+   ]
+  },
+  {
+   "id": "drinks",
+   "title": "مشروبات",
+   "en": "DRINKS",
+   "compact": true,
+   "items": [
+    {
+     "id": "drinks-56",
+     "name": "مياه معدنية",
+     "image": "",
+     "price": 10,
+     "soldOut": false
+    },
+    {
+     "id": "drinks-57",
+     "name": "مشروب غازي",
+     "image": "",
+     "price": 20,
+     "soldOut": false
+    },
+    {
+     "id": "drinks-58",
+     "name": "لتر مشروب غازي",
+     "image": "",
+     "price": 30,
+     "soldOut": false
+    },
+    {
+     "id": "drinks-59",
+     "name": "عصير أطفال",
+     "image": "",
+     "price": 15,
+     "soldOut": false
+    }
+   ]
+  }
+ ],
+ "updated": "2026-12-11T00:00:00Z"
+}
