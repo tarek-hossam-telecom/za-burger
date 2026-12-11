@@ -372,6 +372,25 @@
           if (pr.querySelectorAll("span,b").length >= 2) pr.classList.add("oo-price--multi");
         }
       }
+      if (CFG.thumbs) {
+        var th = el.querySelector(".oo-thumb");
+        if (d.image) {
+          if (!th) {
+            th = doc.createElement("span");
+            th.className = "oo-thumb";
+            th.setAttribute("aria-hidden", "true");
+            var im = doc.createElement("img");
+            im.src = d.image; im.alt = ""; im.loading = "lazy";
+            th.appendChild(im);
+            el.insertBefore(th, el.firstChild);
+          }
+        } else if (!th) {
+          th = doc.createElement("span");
+          th.className = "oo-thumb oo-thumb--none";
+          th.setAttribute("aria-hidden", "true");
+          el.insertBefore(th, el.firstChild);
+        }
+      }
       if (!el.hasAttribute("tabindex")) {
         el.setAttribute("tabindex", "0");
         el.setAttribute("role", "button");
@@ -582,6 +601,16 @@
     // second pass for menus built after this script ran
     setTimeout(function () { scan(); if (ui.searchApply) ui.searchApply(); }, 600);
   }
+
+  // the menu can be re-rendered from menu.json after boot; put search and thumbs back
+  window.addEventListener("shop:menu", function () {
+    if (CFG.search && !doc.querySelector(".oo-search__i")) {
+      var old = doc.querySelector(".oo-search");
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      buildSearch();
+    }
+    scan();
+  });
 
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", boot);
   else boot();
