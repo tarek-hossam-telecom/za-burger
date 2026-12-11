@@ -194,12 +194,15 @@ html.oo-lock .oo-toast { bottom: auto; top: calc(10px + env(safe-area-inset-top,
 [data-order].oo-item { display: flex; align-items: center; gap: 10px; }
 [data-order].oo-item > .oo-name { flex: 1 1 auto; min-width: 0; }
 [data-order].oo-item > .oo-price {
-  flex: 0 0 auto; width: 5.4em; text-align: start; white-space: nowrap;
+  flex: 0 0 auto; width: 86px; text-align: start; white-space: nowrap;
   font-variant-numeric: tabular-nums; justify-self: end;
 }
 [data-order].oo-item > .oo-plus { flex: 0 0 22px; margin: 0; }
 [data-order].oo-item.oo-out > .oo-badge { flex: 0 0 auto; margin: 0; }
 [data-order].oo-item .oo-price > * { white-space: nowrap; }
 /* two-price rows (kilo/half) stack in the same column instead of widening it */
-[data-order].oo-item > .oo-price.oo-price--multi { display: grid; grid-template-columns: auto auto; column-gap: 5px; row-gap: 1px; justify-content: start; width: 5.4em; }
+[data-order].oo-item > .oo-price.oo-price--multi { display: grid; grid-template-columns: auto auto; column-gap: 5px; row-gap: 1px; justify-content: start; width: 86px; }
 [data-order].oo-item > .oo-price.oo-price--multi em { font-style: normal; font-size: 10px; opacity: .7; align-self: center; }
+
+/* keep the fixed footer / install bar from covering the last row */
+main, #menuBody, .menu__body { padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px)); }
