@@ -2,7 +2,7 @@
  * زا برجر — نشر المنيو من جوجل شيت على الموقع
  * ------------------------------------------------------------------
  * الشيت: صف لكل صنف. الصف الأول عناوين بالأسماء دي بالظبط:
- * section_id | section_title | name | desc | price | size1_label | size1_price | size2_label | size2_price | sold_out | hidden | image
+ * section_id | section_title | name | desc | price | size1_label | size1_price | size2_label | size2_price | sold_out | hidden | image | kind
  *
  * - section_id: معرّف القسم بالإنجليزي بدون مسافات (sand, roll, weight…). الأصناف اللي ليها نفس الـ id تتحط في قسم واحد.
  * - section_title: اسم القسم اللي يظهر للعميل.
@@ -10,6 +10,7 @@
  * - size1_label / size1_price و size2_…: للأحجام (كيلو / نص، سنقل / دبل). لو اتملّوا، price بتتساب فاضية.
  * - sold_out: TRUE لو الصنف خلص — بيظهر رمادي وعليه «خلص» ومش بيتضاف للطلب.
  * - hidden: TRUE لو الصنف مش عايزه يظهر خالص.
+ * - kind: شكل القسم — tile (بلوكات صغيرة زي الصوصات والمشروبات في فتّاك) أو card (الافتراضي). سيبها فاضية = card.
  * - image: رابط صورة الصنف (https://… أو img/اسم-الصورة.jpg لو الصورة مرفوعة في الريبو). سيبها فاضية لو مفيش صورة — المكان بيفضل فاضي بهدوء.
  *
  * الإعداد مرة واحدة: Project Settings → Script properties → أضف GITHUB_TOKEN بتوكن GitHub.
@@ -23,7 +24,7 @@ var CFG = {
   currency: "جنيه"
 };
 
-var HEADER = ["section_id", "section_title", "name", "desc", "price", "size1_label", "size1_price", "size2_label", "size2_price", "sold_out", "hidden", "image"];
+var HEADER = ["section_id", "section_title", "name", "desc", "price", "size1_label", "size1_price", "size2_label", "size2_price", "sold_out", "hidden", "image", "kind"];
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu("المنيو")
@@ -57,6 +58,8 @@ function buildJson_() {
     var sid = String(v("section_id")).trim() || "menu";
     if (!index[sid]) {
       index[sid] = { id: sid, title: String(v("section_title")).trim() || sid, items: [] };
+      var kind = String(v("kind")).trim().toLowerCase();
+      if (kind === "tile" || kind === "tiles") index[sid].kind = "tiles";
       sections.push(index[sid]);
     }
     var item = { id: sid + "-" + (index[sid].items.length + 1), name: name };
