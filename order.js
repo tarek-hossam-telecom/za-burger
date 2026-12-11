@@ -266,7 +266,9 @@
       var q = norm(input.value), shown = 0;
       allItems().forEach(function (el) {
         var d = readItem(el); if (!d) return;
-        var hit = !q || norm(d.name + " " + (d.keywords || "") + " " + (d.desc || "")).indexOf(q) >= 0;
+        var sec = el.closest("section");
+        var secTitle = sec ? (sec.querySelector("h2,h3,.cat__title,.sechead h2") || {}).textContent || "" : "";
+        var hit = !q || norm(d.name + " " + (d.keywords || "") + " " + (d.desc || "") + " " + secTitle).indexOf(q) >= 0;
         el.classList.toggle("oo-hide", !hit);
         if (hit) shown++;
       });
