@@ -2,8 +2,8 @@
    Network-first: every request goes to the network and the fresh copy is stored.
    The cache is only a fallback for when the phone is offline, so a new deploy is
    never hidden behind an old cached page. */
-const CACHE = 'za-burger-v1';
-const SHELL = ['./', './index.html', './manifest.json'];
+const CACHE = 'za-burger-v2';
+const SHELL = ['./', './index.html', './manifest.json', './order.js', './order.css'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
