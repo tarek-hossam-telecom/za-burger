@@ -1,21 +1,30 @@
 /**
- * زا برجر — نشر المنيو من جوجل شيت على الموقع
+ * زا برجر — ناشر المنيو (Apps Script مستقل)
  * ------------------------------------------------------------------
+ * مهم: المشروع ده مستقل (standalone) ومالكه طارق بس. مش مربوط بالشيت،
+ * وبيقرأ الشيت بمعرّفه من openById. عشان كده الشيت ينفع يتشارك مع صاحب
+ * المطعم كـ Editor من غير ما يوصله أي مفتاح يقدر ينشر بيه.
+ * متحطش أي توكن جوه سكربت مربوط بالشيت — المفتاح هنا بس، في Script Properties
+ * الخاصة بالمشروع المستقل، ومحدش بياخده ولا يبعته في شات.
+ *
  * الشيت: صف لكل صنف. الصف الأول عناوين بالأسماء دي بالظبط:
  * section_id | section_title | name | desc | price | size1_label | size1_price | size2_label | size2_price | sold_out | hidden | image | kind
  *
- * - section_id: معرّف القسم بالإنجليزي بدون مسافات (sand, roll, weight…). الأصناف اللي ليها نفس الـ id تتحط في قسم واحد.
- * - section_title: اسم القسم اللي يظهر للعميل.
+ * - section_id: معرّف القسم بالإنجليزي بدون مسافات. نفس الـ id = نفس القسم.
  * - price: السعر بالجنيه. سيبها فاضية لو الصنف ليه أكتر من حجم.
- * - size1_label / size1_price و size2_…: للأحجام (كيلو / نص، سنقل / دبل). لو اتملّوا، price بتتساب فاضية.
- * - sold_out: TRUE لو الصنف خلص — بيظهر رمادي وعليه «خلص» ومش بيتضاف للطلب.
+ * - size1_/size2_: للأحجام (كيلو / نص، سنقل / دبل). لو اتملّوا، price بتتساب فاضية.
+ * - sold_out: TRUE لو الصنف خلص — يبان رمادي وعليه «خلص» ومش بيتضاف للطلب.
  * - hidden: TRUE لو الصنف مش عايزه يظهر خالص.
- * - kind: شكل القسم — tile (بلوكات صغيرة زي الصوصات والمشروبات في فتّاك) أو card (الافتراضي). سيبها فاضية = card.
- * - image: رابط صورة الصنف (https://… أو img/اسم-الصورة.jpg لو الصورة مرفوعة في الريبو). سيبها فاضية لو مفيش صورة — المكان بيفضل فاضي بهدوء.
+ * - image: رابط صورة الصنف (https://… أو img/اسم-الصورة.jpg من الريبو). فاضية = مفيش صورة.
+ * - kind: tile للبلوكات الصغيرة، أو card (الافتراضي). بتتقرأ من أول صف في القسم.
  *
- * الإعداد مرة واحدة: Project Settings → Script properties → أضف GITHUB_TOKEN بتوكن GitHub.
+ * الإعداد مرة واحدة: Project Settings → Script properties:
+ *   SHEET_ID  = معرّف الشيت (من اللينك بين /d/ و /edit)
+ *   GITHUB_TOKEN = توكن النشر
  */
+
 var CFG = {
+  sheetId: "PUT_THE_SHEET_ID_HERE",
   repo: "tarek-hossam-telecom/za-burger",
   branch: "main",
   jsonPath: "menu.json",
@@ -26,23 +35,29 @@ var CFG = {
 
 var HEADER = ["section_id", "section_title", "name", "desc", "price", "size1_label", "size1_price", "size2_label", "size2_price", "sold_out", "hidden", "image", "kind"];
 
-function onOpen() {
-  SpreadsheetApp.getUi().createMenu("المنيو")
-    .addItem("انشر على الموقع", "publishMenu")
-    .addToUi();
+/* نشر يدوي: شغّل الدالة دي من محرر Apps Script.
+   ولو عايزه تلقائي، شغّل installTrigger مرة واحدة. */
+function installTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === "publishMenu") ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger("publishMenu").timeBased().everyMinutes(15).create();
 }
 
 function publishMenu() {
-  var token = PropertiesService.getScriptProperties().getProperty("GITHUB_TOKEN");
-  if (!token) throw new Error("محتاج التوكن في Script Properties باسم GITHUB_TOKEN");
-  var data = buildJson_();
+  var props = PropertiesService.getScriptProperties();
+  var token = props.getProperty("GITHUB_TOKEN");
+  var sheetId = props.getProperty("SHEET_ID") || CFG.sheetId;
+  if (!token) throw new Error("محتاج GITHUB_TOKEN في Script Properties بتاعة المشروع المستقل");
+  if (!sheetId || sheetId === "PUT_THE_SHEET_ID_HERE") throw new Error("محتاج SHEET_ID في Script Properties");
+  var data = buildJson_(SpreadsheetApp.openById(sheetId));
   putFile_(token, CFG.jsonPath, JSON.stringify(data, null, 1), "menu: update from the owner's sheet");
   bumpCache_(token);
-  SpreadsheetApp.getActive().toast("اتنشر. الموقع هيتحدث في أقل من دقيقة.", "تم", 8);
+  Logger.log("published %s items at %s", data.sections.reduce(function (n, s) { return n + s.items.length; }, 0), data.updated);
 }
 
-function buildJson_() {
-  var sh = SpreadsheetApp.getActive().getSheets()[0];
+function buildJson_(book) {
+  var sh = book.getSheets()[0];
   var rows = sh.getDataRange().getValues();
   var head = rows.shift().map(function (h) { return String(h).trim(); });
   var col = {};
