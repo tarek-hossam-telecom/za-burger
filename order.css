@@ -189,3 +189,17 @@ html.oo-lock .oo-toast { bottom: auto; top: calc(10px + env(safe-area-inset-top,
 .oo-pagefacts .oo-fact { font-size: 13.5px; }
 .oo-pagefacts .oo-fact__l { color: inherit; opacity: .7; }
 .oo-pagefacts .oo-fact__v { color: #d4a017; }
+
+/* ------------------------------------------------- aligned price column */
+[data-order].oo-item { display: flex; align-items: center; gap: 10px; }
+[data-order].oo-item > .oo-name { flex: 1 1 auto; min-width: 0; }
+[data-order].oo-item > .oo-price {
+  flex: 0 0 auto; width: 5.4em; text-align: start; white-space: nowrap;
+  font-variant-numeric: tabular-nums; justify-self: end;
+}
+[data-order].oo-item > .oo-plus { flex: 0 0 22px; margin: 0; }
+[data-order].oo-item.oo-out > .oo-badge { flex: 0 0 auto; margin: 0; }
+[data-order].oo-item .oo-price > * { white-space: nowrap; }
+/* two-price rows (kilo/half) stack in the same column instead of widening it */
+[data-order].oo-item > .oo-price.oo-price--multi { display: grid; grid-template-columns: auto auto; column-gap: 5px; row-gap: 1px; justify-content: start; width: 5.4em; }
+[data-order].oo-item > .oo-price.oo-price--multi em { font-style: normal; font-size: 10px; opacity: .7; align-self: center; }

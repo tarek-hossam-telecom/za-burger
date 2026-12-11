@@ -361,6 +361,17 @@
         plus.textContent = "+";
         el.appendChild(plus);
       }
+      if (CFG.nameSelector) {
+        var nm = el.querySelector(CFG.nameSelector);
+        if (nm) nm.classList.add("oo-name");
+      }
+      if (CFG.priceSelector) {
+        var pr = el.querySelector(CFG.priceSelector);
+        if (pr) {
+          pr.classList.add("oo-price");
+          if (pr.querySelectorAll("span,b").length >= 2) pr.classList.add("oo-price--multi");
+        }
+      }
       if (!el.hasAttribute("tabindex")) {
         el.setAttribute("tabindex", "0");
         el.setAttribute("role", "button");
