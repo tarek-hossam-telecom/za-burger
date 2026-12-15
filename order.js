@@ -151,6 +151,27 @@
     return '<div class="oo-facts"><p class="oo-facts__t">معلومات التوصيل</p>' + rows.join("") + "</div>";
   }
 
+  /* picks: عرض فيه اختيار أكتر من صنف، مثال {"n":2,"from":["أ","ب"]} */
+  function pickDef(d) {
+    var p = d && d.pick;
+    return p && p.from && p.from.length ? p : null;
+  }
+  function pickCount() {
+    var n = 0;
+    for (var k in st.pick) if (st.pick.hasOwnProperty(k)) n += st.pick[k];
+    return n;
+  }
+  function pickLabel(d) {
+    var p = pickDef(d);
+    if (!p) return "";
+    var out = [];
+    for (var i = 0; i < p.from.length; i++) {
+      var c = st.pick[i] || 0;
+      if (c) out.push(p.from[i] + " ×" + ar(c));
+    }
+    return out.join("، ");
+  }
+
   function renderItem() {
     var d = st.item;
     ui.title.textContent = "أضف للطلب";
@@ -164,6 +185,21 @@
         h += '<button type="button" class="oo-opt' + (i === st.opt ? " is-on" : "") + '" data-opt="' + i +
           '" role="radio" aria-checked="' + (i === st.opt) + '">' + esc(o.label) + " <b>" + money(o.price) + "</b></button>";
       });
+      h += "</div>";
+    }
+    var pick = pickDef(d);
+    if (pick) {
+      h += '<div class="oo-picks"><p class="oo-picks__t"><span>' + esc(pick.label || "اختار اللي جوه العرض") +
+        '</span><b class="oo-picks__c">' + ar(pickCount()) + " / " + ar(pick.n) + "</b></p>";
+      for (var pi = 0; pi < pick.from.length; pi++) {
+        var pc = st.pick[pi] || 0;
+        h += '<div class="oo-pick' + (pc ? " is-on" : "") + '">' +
+          '<span class="oo-pick__n">' + esc(pick.from[pi]) + "</span>" +
+          '<button type="button" class="oo-step" data-pstep="-1" data-pick="' + pi + '" aria-label="قلل ' + esc(pick.from[pi]) + '">−</button>' +
+          '<span class="oo-pick__v" aria-live="polite">' + ar(pc) + "</span>" +
+          '<button type="button" class="oo-step" data-pstep="1" data-pick="' + pi + '" aria-label="زود ' + esc(pick.from[pi]) + '">+</button>' +
+          "</div>";
+      }
       h += "</div>";
     }
     h += '<div class="oo-qty">' +
@@ -527,6 +563,20 @@
       var t = e.target;
       var opt = t.closest("[data-opt]");
       if (opt) { st.opt = +opt.getAttribute("data-opt"); renderItem(); return; }
+      var pstep = t.closest("[data-pstep]");
+      if (pstep && st.view === "item") {
+        var pdef = pickDef(st.item);
+        if (pdef) {
+          var pidx = +pstep.getAttribute("data-pick"), pdir = +pstep.getAttribute("data-pstep");
+          var pcur = st.pick[pidx] || 0, ptotal = pickCount(), pnext = pcur + pdir;
+          if (pnext < 0) pnext = 0;
+          if (pdef.distinct && pnext > 1) { toast("ده محسوب خلاص — اختار نوع تاني."); return; }
+          if (pdir > 0 && ptotal >= pdef.n) { toast("اختارت " + ar(pdef.n) + " خلاص — قلل واحد الأول."); return; }
+          st.pick[pidx] = pnext;
+          renderItem();
+        }
+        return;
+      }
       var step = t.closest("[data-step]");
       if (step) {
         var dir = +step.getAttribute("data-step");
@@ -541,7 +591,17 @@
       if (act) {
         var a = act.getAttribute("data-act");
         if (a === "add") {
-          addLine(st.item, st.item.opts && st.item.opts.length ? st.item.opts[st.opt] : null, st.qty);
+          var addOpt = st.item.opts && st.item.opts.length ? st.item.opts[st.opt] : null;
+          var addPick = pickDef(st.item);
+          if (addPick) {
+            var missing = addPick.n - pickCount();
+            if (missing > 0) {
+              toast("ناقص " + ar(missing) + " من " + ar(addPick.n) + " — اختارهم الأول.");
+              return;
+            }
+            addOpt = { label: pickLabel(st.item), price: st.item.price };
+          }
+          addLine(st.item, addOpt, st.qty);
           toast("اتضاف للطلب · " + st.item.name);
           closeSheet(false);
           return;
@@ -568,7 +628,7 @@
         var d = readItem(item);
         if (!d) return;
         if (isOut(d)) { toast("الصنف ده خلص دلوقتي — شوف حاجة تانية."); return; }
-        st.item = d; st.opt = 0; st.qty = 1;
+        st.item = d; st.opt = 0; st.qty = 1; st.pick = {};
         openSheet("item");
       }
     });
